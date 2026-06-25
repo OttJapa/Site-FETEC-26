@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFOTEC 2026 | Etec Darcy Pereira de Moraes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            900: '#14532d',
+                        },
+                        cartoonYellow: '#fef08a',
+                        cartoonPurple: '#a78bfa',
+                        cartoonPink: '#f472b6',
+                        darkBg: '#0b0f19',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .comic-border {
+            border: 4px solid #0f172a;
+        }
+        .comic-shadow-green {
+            box-shadow: 6px 6px 0px 0px #22c55e;
+        }
+        .comic-shadow-purple {
+            box-shadow: 6px 6px 0px 0px #a78bfa;
+        }
+        .comic-shadow-pink {
+            box-shadow: 6px 6px 0px 0px #f472b6;
+        }
+        .comic-shadow-yellow {
+            box-shadow: 6px 6px 0px 0px #fef08a;
+        }
+        .comic-shadow-black {
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        .glass {
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 4px solid #0f172a;
+        }
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+            border-left: 4px solid #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a78bfa;
+            border: 2px solid #0b0f19;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-100 min-h-screen selection:bg-brand-500 selection:text-slate-900 overflow-x-hidden">
+
+    <header class="fixed top-0 left-0 w-full z-50 glass transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-xl bg-cartoonYellow comic-border flex items-center justify-center text-slate-900 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300">
+                    <i class="fa-solid fa-laptop-code text-xl"></i>
+                </div>
+                <div class="relative">
+                    <span class="text-2xl font-extrabold tracking-tight text-white block">INFOTEC<span class="text-cartoonYellow">!</span></span>
+                    <span class="absolute -right-12 -bottom-2 px-2 py-0.5 text-[10px] font-black uppercase tracking-widest bg-brand-500 text-slate-900 rounded-md comic-border rotate-6">2026</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-extrabold text-slate-200">
+                <a href="#inicio" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-cartoonYellow transition-all">Início</a>
+                <a href="#sobre" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-cartoonPurple transition-all">FETEC?</a>
+                <a href="#exposicoes" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-cartoonPink transition-all">Exposições</a>
+                <a href="#arcade" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-brand-500 transition-all">Zona Arcade</a>
+                <a href="#contato" class="px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:text-cartoonYellow transition-all">Contato</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-4">
+                <a href="https://www.instagram.com/etecdarcypereira/" target="_blank" rel="noopener" class="p-2.5 rounded-xl bg-slate-850 hover:bg-cartoonPink text-slate-300 hover:text-slate-950 comic-border shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] transition-all" title="Instagram">
+                    <i class="fa-brands fa-instagram text-xl"></i>
+                </a>
+                <a href="https://etecdpm.cps.sp.gov.br/" target="_blank" rel="noopener" class="px-5 py-3 text-xs font-black uppercase tracking-wider rounded-xl bg-brand-500 text-slate-950 hover:bg-brand-600 comic-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">
+                    Vem pra Etec!
+                </a>
+            </div>
+
+            <button class="md:hidden p-2 rounded-xl text-slate-300 hover:text-brand-500 transition-colors" id="btnMobileMenu">
+                <i class="fa-solid fa-bars text-2xl" id="menuIcon"></i>
+            </button>
+        </div>
+
+        <div class="md:hidden hidden absolute top-20 left-0 w-full bg-slate-900 border-b-4 border-slate-950 py-6 px-4 flex flex-col gap-4 shadow-2xl transition-all duration-300" id="mobileMenu">
+            <a href="#inicio" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-slate-800 text-slate-200 font-extrabold transition-all">Início</a>
+            <a href="#sobre" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-slate-800 text-slate-200 font-extrabold transition-all">Sobre a FETEC</a>
+            <a href="#exposicoes" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-slate-800 text-slate-200 font-extrabold transition-all">Exposições</a>
+            <a href="#arcade" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-slate-800 text-slate-200 font-extrabold transition-all">Zona Arcade</a>
+            <a href="#contato" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-slate-800 text-slate-200 font-extrabold transition-all">Contato</a>
+            <div class="h-1 bg-slate-950 my-2"></div>
+            <div class="flex items-center justify-between px-4">
+                <a href="https://www.instagram.com/etecdarcypereira/" target="_blank" rel="noopener" class="flex items-center gap-2 text-slate-300 hover:text-cartoonPink transition-colors">
+                    <i class="fa-brands fa-instagram text-xl"></i>
+                    <span class="font-extrabold text-sm">Instagram</span>
+                </a>
+                <a href="https://etecdpm.cps.sp.gov.br/" target="_blank" rel="noopener" class="py-2.5 px-4 text-xs font-black bg-brand-500 text-slate-950 rounded-xl comic-border">
+                    Site da Etec
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden flex items-center min-h-screen">
+        <div class="absolute inset-0 z-0 opacity-10 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500 rounded-full mix-blend-screen filter blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-cartoonPurple rounded-full mix-blend-screen filter blur-[150px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cartoonYellow text-slate-950 text-xs sm:text-sm font-black comic-border shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] uppercase -rotate-1">
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-900 flex items-center justify-center"><i class="fa-solid fa-star text-[7px] text-cartoonYellow"></i></span>
+                        Mostra de Tecnologia Virtual!
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-tight">
+                        A Inovação da <span class="bg-gradient-to-r from-brand-500 via-cartoonPurple to-cartoonPink bg-clip-text text-transparent">Informática</span> de Forma Incrível!
+                    </h1>
+                    
+                    <p class="text-base sm:text-xl text-slate-200 max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed">
+                        Boas-vindas ao incrível portal da <span class="text-cartoonYellow font-extrabold underline decoration-wavy decoration-cartoonPink">INFOTEC 2026</span>! Uma mega vitrine virtual transbordando de códigos fixes, ideias brilhantes e jogos alucinantes criados pelos jovens prodígios de Informática da Etec Darcy.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#exposicoes" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-500 text-slate-950 font-black tracking-wide text-center flex items-center justify-center gap-2 comic-border comic-shadow-black hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] transition-all">
+                            <i class="fa-regular fa-compass"></i> Ver Projetos!
+                        </a>
+                        <a href="#arcade" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cartoonPurple text-slate-950 font-black tracking-wide text-center flex items-center justify-center gap-2 comic-border comic-shadow-black hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] transition-all">
+                            <i class="fa-solid fa-gamepad"></i> Jogar Mini-Game!
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t-4 border-dashed border-slate-800 max-w-md mx-auto lg:mx-0">
+                        <div class="p-3 bg-slate-900/60 rounded-xl comic-border">
+                            <span class="block text-2xl sm:text-3xl font-black text-cartoonYellow">20+</span>
+                            <span class="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Trabalhos</span>
+                        </div>
+                        <div class="p-3 bg-slate-900/60 rounded-xl comic-border">
+                            <span class="block text-2xl sm:text-3xl font-black text-cartoonPink">100%</span>
+                            <span class="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Prático</span>
+                        </div>
+                        <div class="p-3 bg-slate-900/60 rounded-xl comic-border">
+                            <span class="block text-2xl sm:text-3xl font-black text-brand-500">Mundo</span>
+                            <span class="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Real</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative hidden lg:block">
+                    <div class="relative mx-auto w-full max-w-[420px] aspect-square rounded-3xl bg-slate-950 comic-border p-6 shadow-[10px_10px_0px_0px_rgba(167,139,250,1)] overflow-hidden group">
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-500/20 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-cartoonPink/20 rounded-full blur-2xl"></div>
+                        
+                        <div class="h-full w-full rounded-2xl bg-slate-900 p-4 border-2 border-slate-850 flex flex-col justify-between overflow-hidden relative">
+                            <div class="flex items-center justify-between border-b-2 border-dashed border-slate-850 pb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-cartoonPink border border-black"></span>
+                                    <span class="w-3.5 h-3.5 rounded-full bg-cartoonYellow border border-black"></span>
+                                    <span class="w-3.5 h-3.5 rounded-full bg-brand-500 border border-black"></span>
+                                </div>
+                                <span class="text-xs text-slate-400 font-black tracking-widest bg-slate-950 px-2 py-0.5 rounded border border-slate-800">PLAYGROUND.DEV</span>
+                            </div>
+
+                            <div class="flex-1 py-4 font-mono text-[11px] text-slate-300 space-y-2 overflow-hidden">
+                                <p class="text-cartoonPink font-bold">let <span class="text-cartoonYellow">fetec</span> = {</p>
+                                <p class="pl-4">ano: <span class="text-brand-500">2026</span>,</p>
+                                <p class="pl-4">estilo: <span class="text-emerald-300">"Caricato"</span>,</p>
+                                <p class="pl-4">criadores: <span class="text-purple-300">"Alunos Darcy"</span>,</p>
+                                <p class="pl-4">vibe: <span class="text-sky-300">"Inovação pura!"</span></p>
+                                <p class="text-cartoonPink font-bold">};</p>
+                                <div class="mt-4 p-2 bg-slate-950 rounded-lg comic-border flex items-center gap-2">
+                                    <span class="animate-ping w-2 h-2 rounded-full bg-brand-500"></span>
+                                    <p class="text-[10px] text-brand-500 font-black">SISTEMAS OPERACIONAIS ATIVOS</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-brand-500/10 border border-brand-500/30 rounded-xl p-3 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-lg bg-slate-950 comic-border flex items-center justify-center text-cartoonYellow">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                    <div class="text-left">
+                                        <span class="block text-[9px] text-slate-400 uppercase font-black">Orgulho de ser</span>
+                                        <span class="block text-xs font-black text-white">Darcy Pereira</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-right-long text-brand-500 text-lg animate-bounce"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-20 bg-slate-950 border-y-4 border-slate-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <div class="relative order-2 lg:order-1">
+                    <div class="absolute -inset-1 rounded-3xl bg-cartoonPink comic-border rotate-2"></div>
+                    <div class="relative bg-slate-900 comic-border rounded-2xl p-6 sm:p-8 overflow-hidden z-10">
+                        <h3 class="text-2xl font-black text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-school text-cartoonYellow"></i> Darcy Pereira de Moraes
+                        </h3>
+                        <p class="text-base text-slate-300 leading-relaxed mb-6">
+                            Fundada em 2012 na fantástica cidade de Itapetininga/SP, a nossa instituição começou pequena e hoje é uma gigante do ensino tecnológico, formando mentes brilhantes preparadas para revolucionar o mercado através da prática, da amizade e da dedicação pura!
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-slate-950 comic-border text-center -rotate-2">
+                                <span class="block text-4xl font-black text-brand-500">13+</span>
+                                <span class="text-xs text-slate-400 font-extrabold uppercase tracking-widest mt-1 block">Cursos Top</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-950 comic-border text-center rotate-2">
+                                <span class="block text-4xl font-black text-cartoonPink">800+</span>
+                                <span class="text-xs text-slate-400 font-extrabold uppercase tracking-widest mt-1 block">Mentes Ativas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6 order-1 lg:order-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cartoonPurple text-slate-950 text-xs font-black uppercase tracking-wide comic-border shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                        Mega Evento anual!
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+                        O que é a <span class="text-cartoonPurple underline decoration-dashed decoration-4">FETEC</span>?
+                    </h2>
+                    <p class="text-slate-200 leading-relaxed text-lg">
+                        A **FETEC** é o ponto de encontro anual da criatividade! Alunos e professores reúnem-se para demonstrar projetos inovadores, invenções científicas e tecnologias revolucionárias.
+                    </p>
+                    <p class="text-slate-200 leading-relaxed text-lg">
+                        Na **INFOTEC**, as turmas de Informática transformam o evento num espetáculo interativo de jogos, páginas web de nova geração e robótica inteligente. É o espaço perfeito para ver o futuro a acontecer hoje!
+                    </p>
+                    
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-500 text-slate-950 flex items-center justify-center font-black comic-border mt-0.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <p class="text-base text-slate-300"><strong class="text-white">Diversão Garantida:</strong> Podes testar todos os projetos e jogar o nosso mini-game diretamente no teu ecrã!</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-cartoonPink text-slate-950 flex items-center justify-center font-black comic-border mt-0.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] shrink-0">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <p class="text-base text-slate-300"><strong class="text-white">Habilidades Pro:</strong> Criamos soluções reais aplicando o que há de mais atual na indústria do software.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="exposicoes" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cartoonPink text-slate-950 text-xs font-black uppercase tracking-wide comic-border shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                Laboratórios Virtuais
+            </div>
+            <h2 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight">
+                Galeria de Projetos<span class="text-cartoonPink">!</span>
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg">
+                Fica a conhecer as mentes geniais das nossas turmas. Clica nas categorias para filtrar o tipo de tecnologia que pretendes explorar!
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-6" id="portfolioFilters">
+                <button data-filter="todos" class="filter-btn px-5 py-3 rounded-xl bg-brand-500 text-slate-950 font-black text-sm transition-all comic-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">Tudo Junto!</button>
+                <button data-filter="web" class="filter-btn px-5 py-3 rounded-xl bg-slate-900 text-slate-200 font-extrabold text-sm transition-all comic-border shadow-[4px_4px_0px_0px_rgba(157,139,250,1)]">Web Apps</button>
+                <button data-filter="jogos" class="filter-btn px-5 py-3 rounded-xl bg-slate-900 text-slate-200 font-extrabold text-sm transition-all comic-border shadow-[4px_4px_0px_0px_rgba(244,114,182,1)]">Jogos Fixes</button>
+                <button data-filter="iot" class="filter-btn px-5 py-3 rounded-xl bg-slate-900 text-slate-200 font-extrabold text-sm transition-all comic-border shadow-[4px_4px_0px_0px_rgba(254,240,138,1)]">Hardware / IoT</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsContainer">
+            
+            <div class="project-card group bg-slate-900 comic-border rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col h-full comic-shadow-pink" data-category="jogos">
+                <div class="aspect-video bg-gradient-to-tr from-rose-900 to-slate-950 flex items-center justify-center p-6 relative overflow-hidden border-b-4 border-slate-950">
+                    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px]"></div>
+                    <i class="fa-solid fa-gamepad text-6xl text-rose-400 group-hover:scale-125 group-hover:rotate-12 transition-transform duration-300"></i>
+                    <span class="absolute bottom-3 right-3 px-3 py-1 rounded bg-slate-950 text-xs font-black text-rose-400 border-2 border-slate-950 uppercase tracking-widest rotate-2">🎮 ARCADE</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-xs font-black text-rose-400 uppercase tracking-wider bg-rose-950/50 px-2 py-0.5 rounded border border-rose-900">Runner Clássico</span>
+                        <h3 class="text-2xl font-black text-white mt-1 group-hover:text-cartoonPink transition-colors">Dino Rush: Etec Edition</h3>
+                        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                            O clássico jogo do dinossauro viciado em café! Corre, salta e desvia de bugs bizarros nas salas virtuais da nossa querida escola.
+                        </p>
+                    </div>
+                    <div class="pt-4 flex items-center justify-end border-t-2 border-dashed border-slate-800 text-xs">
+                        <a href="#arcade" class="px-4 py-2 bg-rose-500 text-slate-950 font-black rounded-lg comic-border shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all flex items-center gap-1">
+                            Jogar! <i class="fa-solid fa-play text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card group bg-slate-900 comic-border rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col h-full comic-shadow-purple" data-category="web">
+                <div class="aspect-video bg-gradient-to-tr from-sky-900 to-slate-950 flex items-center justify-center p-6 relative overflow-hidden border-b-4 border-slate-950">
+                    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px]"></div>
+                    <i class="fa-solid fa-globe text-6xl text-sky-400 group-hover:scale-125 group-hover:-rotate-12 transition-transform duration-300"></i>
+                    <span class="absolute bottom-3 right-3 px-3 py-1 rounded bg-slate-900/90 text-[10px] font-bold text-sky-450 border border-black uppercase tracking-widest">Web App</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Social e Utilidades</span>
+                        <h3 class="text-xl font-black text-white mt-1 group-hover:text-cartoonPurple transition-colors">Etec Conectada</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Uma aplicação incrível para manter toda a escola conectada. Calendários, atividades do dia e o que há de almoço na cantina em tempo real!
+                        </p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-end border-t border-slate-800/80 text-xs">
+                        <button onclick="openModal('Etec Conectada 🚀', 'Construída com as melhores práticas de layouts móveis interativos. Uma ferramenta de comunicação direta para aproximar estudantes das secretarias e dar acesso a estágios de sonho.')" class="px-4 py-2 bg-sky-500 text-slate-950 font-black rounded-lg comic-border shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all flex items-center gap-1">
+                            Detalhes <i class="fa-solid fa-circle-info text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card group bg-slate-900 comic-border rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col h-full comic-shadow-yellow" data-category="iot">
+                <div class="aspect-video bg-gradient-to-tr from-yellow-950 to-slate-950 flex items-center justify-center p-6 relative overflow-hidden border-b-4 border-slate-950">
+                    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px]"></div>
+                    <i class="fa-solid fa-microchip text-6xl text-yellow-400 group-hover:scale-125 group-hover:rotate-6 transition-transform duration-300"></i>
+                    <span class="absolute bottom-3 right-3 px-3 py-1 rounded bg-slate-900/90 text-[10px] font-bold text-yellow-400 border border-black uppercase tracking-widest">Hardware</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-xs font-bold text-yellow-400 uppercase tracking-wider">Robótica Ecológica</span>
+                        <h3 class="text-xl font-black text-white mt-1 group-hover:text-cartoonYellow transition-colors">Irrigação Smart IoT</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Sensores que sussurram às plantas quando elas têm sede e ativam válvulas de água inteligentes. Tudo conectado a um painel com gráficos espetaculares.
+                        </p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-end border-t border-slate-800/80 text-xs">
+                        <button onclick="openModal('Irrigação Smart IoT 🌱', 'Desenvolvida utilizando microcontroladores programados para economizar água ao extremo. O ecossistema inteligente analisa a humidade do solo e prevê a necessidade de água com alta exatidão.')" class="px-4 py-2 bg-yellow-400 text-slate-950 font-black rounded-lg comic-border shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all flex items-center gap-1">
+                            Detalhes <i class="fa-solid fa-circle-info text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card group bg-slate-900 comic-border rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col h-full comic-shadow-green" data-category="jogos">
+                <div class="aspect-video bg-gradient-to-tr from-emerald-950 to-slate-950 flex items-center justify-center p-6 relative overflow-hidden border-b-4 border-slate-950">
+                    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px]"></div>
+                    <i class="fa-solid fa-skull-crossbones text-6xl text-emerald-400 group-hover:scale-125 group-hover:-rotate-12 transition-transform duration-300"></i>
+                    <span class="absolute bottom-3 right-3 px-2 py-1 rounded bg-slate-900/90 text-[10px] font-bold text-emerald-400 border border-emerald-500/20 uppercase tracking-widest">Mente</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Word Challenge</span>
+                        <h3 class="text-xl font-bold text-white mt-1 group-hover:text-brand-400 transition-colors">Jogo da Forca Educativo</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Um desafio intelectual com termos tecnológicos. Adivinha linguagens de programação, memórias e cabos antes que o tempo se esgote!
+                        </p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-end border-t border-slate-800/80 text-xs">
+                        <button onclick="openModal('Jogo da Forca Educativo 🧠', 'Um projeto inteligente para consolidar termos acadêmicos e técnicos na memória dos estudantes através de divertidas competições entre equipas na sala de aula.')" class="px-4 py-2 bg-brand-500 text-slate-950 font-black rounded-lg comic-border shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all flex items-center gap-1">
+                            Detalhes <i class="fa-solid fa-circle-info text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card group bg-slate-900 comic-border rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col h-full comic-shadow-pink" data-category="web">
+                <div class="aspect-video bg-gradient-to-tr from-fuchsia-950 to-slate-950 flex items-center justify-center p-6 relative overflow-hidden border-b-4 border-slate-950">
+                    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:12px_12px]"></div>
+                    <i class="fa-solid fa-book-open text-6xl text-fuchsia-400 group-hover:scale-125 group-hover:rotate-6 transition-transform duration-300"></i>
+                    <span class="absolute bottom-3 right-3 px-3 py-1 rounded bg-slate-900/90 text-[10px] font-bold text-fuchsia-400 border border-fof-500/20 uppercase tracking-widest">Leitura</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-xs font-bold text-fuchsia-400 uppercase tracking-wider">Biblioteca Ativa</span>
+                        <h3 class="text-xl font-bold text-white mt-1 group-hover:text-brand-400 transition-colors">Biblioteca Virtual Interativa</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Web app que promove a leitura através da catalogação de resumos e resenhas elaborados por alunos, integrando buscas avançadas e recomendações inteligentes.
+                        </p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-end border-t border-slate-800/80 text-xs">
+                        <button onclick="openModal('Biblioteca Virtual Interativa', 'Uma solução incrível para organizar o intercâmbio de livros entre os estudantes da Etec, contendo área social para troca de comentários e críticas literárias.')" class="px-4 py-2 bg-fuchsia-500 text-slate-950 font-black rounded-lg comic-border shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all flex items-center gap-1">
+                            Detalhes <i class="fa-solid fa-circle-info text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card group bg-slate-900 comic-border rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300 flex flex-col h-full comic-shadow-purple" data-category="web">
+                <div class="aspect-video bg-gradient-to-tr from-purple-900 to-slate-950 flex items-center justify-center p-6 relative overflow-hidden border-b border-slate-800">
+                    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    <i class="fa-solid fa-dumbbell text-5xl text-purple-400 group-hover:scale-110 transition-transform duration-300"></i>
+                    <span class="absolute bottom-3 right-3 px-2 py-1 rounded bg-slate-900/90 text-[10px] font-bold text-purple-400 border border-purple-500/20 uppercase tracking-widest">Saúde</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-xs font-bold text-purple-400 uppercase tracking-wider">Bem Estar</span>
+                        <h3 class="text-xl font-bold text-white mt-1 group-hover:text-brand-400 transition-colors">FitTrack: Saúde Escolar</h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Uma aplicação desenvolvida para o acompanhamento de metas físicas dos estudantes, estimulando bons hábitos, alimentação saudável e dicas preventivas.
+                        </p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-end border-t border-slate-800/80 text-xs">
+                        <button onclick="openModal('FitTrack: Saúde Escolar', 'Plataforma para registro de exercícios e hábitos alimentares, motivando os alunos a balancearem o tempo estudando e programando com atividades saudáveis.')" class="text-brand-400 hover:text-brand-300 font-bold flex items-center gap-1 group/btn">
+                            Detalhes <i class="fa-solid fa-arrow-right text-[10px] group-hover/btn:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="arcade" class="py-20 bg-slate-950 border-y border-slate-900 relative">
+        <div class="absolute top-0 right-10 w-72 h-72 bg-emerald-500/5 rounded-full blur-[80px]"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-brand-500/5 rounded-full blur-[80px]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+                <span class="px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2">
+                    <i class="fa-solid fa-gamepad animate-pulse"></i> Play Zone
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                    Espaço Arcade: <span class="text-rose-500">Tech Jump</span>
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Os alunos da INFOTEC criam jogos reais! Teste suas habilidades no nosso mini-game web direto daqui. Desvie dos bugs (vermelhos) para bater o recorde de pontuação!
+                </p>
+            </div>
+
+            <div class="max-w-xl mx-auto bg-slate-900 border-2 border-slate-800 rounded-3xl p-4 sm:p-6 shadow-2xl relative">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3 text-sm">
+                    <span class="text-slate-400"><i class="fa-solid fa-trophy text-amber-500 mr-1.5"></i> Recorde: <strong id="highScoreText" class="text-white">0</strong></span>
+                    <span class="text-slate-400"><i class="fa-solid fa-star text-yellow-500 mr-1.5"></i> Pontos: <strong id="scoreText" class="text-brand-500">0</strong></span>
+                </div>
+
+                <div class="relative bg-slate-950 border border-slate-800 rounded-2xl h-48 sm:h-64 overflow-hidden flex items-center justify-center">
+                    <canvas id="gameCanvas" class="w-full h-full block bg-slate-950"></canvas>
+                    
+                    <div id="gameOverlay" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center text-center p-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-400 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-play text-xl" id="playIcon"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-1" id="gameOverlayTitle">Tech Jump</h4>
+                        <p class="text-xs text-slate-400 mb-4 max-w-[280px]">Desvie dos blocos vermelhos saltando com a tecla de Espaço, seta para cima ou tocando na tela.</p>
+                        <button id="btnStartGame" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white hover:text-darkBg font-bold text-sm rounded-xl transition-all shadow-lg shadow-brand-500/25">
+                            Começar Jogo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2 mt-4">
+                    <button id="btnJumpAction" class="w-full py-4 bg-slate-800 active:bg-brand-600 hover:bg-slate-700 text-white font-bold rounded-2xl transition-all border border-slate-700 flex items-center justify-center gap-2 select-none shadow-inner">
+                        <i class="fa-solid fa-circle-chevron-up text-lg"></i> PULADO (Touch/Click)
+                    </button>
+                    <p class="text-[11px] text-center text-slate-500 mt-1">Dispositivos móveis: Toque no botão acima para saltar ou use a barra de espaço no computador.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="py-20 bg-slate-950 border-t border-slate-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wide inline-block">Fale Conosco</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Pronto para dar o próximo passo na sua carreira?</h2>
+                    <p class="text-slate-400 leading-relaxed">
+                        Ficou com alguma dúvida sobre o curso de Informática para Internet, vestibulinho ou quer agendar uma visita da sua escola à nossa FETEC presencial? Entre em contato e retornaremos o mais rápido possível!
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-brand-500 shadow-md">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-slate-500 font-bold uppercase">Endereço Etec</span>
+                                <span class="text-sm text-slate-300">Rua Dr. Benjamin Constant, 123 - Itapetininga, SP</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-brand-500 shadow-md">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-slate-500 font-bold uppercase">E-mail para Contato</span>
+                                <span class="text-sm text-slate-300">e214op@cps.sp.gov.br</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-slate-900/50 border border-slate-800/80 p-6 sm:p-8 rounded-3xl relative">
+                    <div id="formStatusBox" class="hidden absolute top-4 left-4 right-4 p-4 rounded-xl text-sm font-semibold flex items-center justify-between z-10 animate-bounce"></div>
+
+                    <form id="contactForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Seu Nome</label>
+                                <input type="text" id="name" required placeholder="Ex: Lucas Silva" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Seu E-mail</label>
+                                <input type="email" id="email" required placeholder="Ex: lucas@email.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Assunto</label>
+                            <input type="text" id="subject" required placeholder="Ex: Agendar visita da escola" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-brand-500 transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Sua Mensagem</label>
+                            <textarea id="message" rows="4" required placeholder="Escreva sua pergunta ou comentário aqui..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-brand-500 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 bg-brand-600 hover:bg-brand-500 text-white hover:text-darkBg font-bold rounded-xl transition-all shadow-lg shadow-brand-600/20 hover:shadow-brand-500/40 flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-paper-plane"></i> Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-brand-500">
+                    <i class="fa-solid fa-code text-xs"></i>
+                </div>
+                <div>
+                    <span class="block font-bold text-white text-xs uppercase tracking-widest">Etec Darcy Pereira de Moraes</span>
+                    <span class="text-[11px] text-slate-600">Informática para Internet</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 text-slate-400">
+                <a href="https://www.instagram.com/etecdarcypereira/" target="_blank" rel="noopener" class="hover:text-brand-500 transition-colors text-lg" title="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/EtecDarcyPereiradeMoraes" target="_blank" rel="noopener" class="hover:text-brand-500 transition-colors text-lg" title="Facebook">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="https://etecdpm.cps.sp.gov.br/" target="_blank" rel="noopener" class="hover:text-brand-500 transition-colors text-lg" title="Website Etec">
+                    <i class="fa-solid fa-globe"></i>
+                </a>
+            </div>
+
+            <p class="text-xs text-slate-600 text-center md:text-right">
+                © 2026 INFOTEC. Todos os direitos reservados.<br>
+                Desenvolvido com ❤️ pelas turmas de Informática para Internet.
+            </p>
+        </div>
+    </footer>
+
+    <div id="projectModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border-4 border-slate-950 w-full max-w-lg rounded-3xl p-6 relative overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between border-b-2 border-slate-850 pb-4 mb-4">
+                <h3 id="modalTitle" class="text-2xl font-black text-white">Título do Projeto</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="modalDesc" class="text-sm text-slate-300 leading-relaxed mb-6">
+                Descrição detalhada do projeto...
+            </p>
+            <div class="flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm rounded-xl transition-colors">
+                    Fechar detalhes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mainHeader = document.getElementById('mainHeader');
+        const btnMobileMenu = document.getElementById('btnMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const portfolioFilters = document.getElementById('portfolioFilters');
+        const projectsContainer = document.getElementById('projectsContainer');
+        const projectCards = document.querySelectorAll('.project-card');
+        const projectModal = document.getElementById('projectModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const contactForm = document.getElementById('contactForm');
+        const formStatusBox = document.getElementById('formStatusBox');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                mainHeader.classList.add('bg-darkBg/95', 'shadow-lg', 'border-b', 'border-slate-800/80');
+            } else {
+                mainHeader.classList.remove('bg-darkBg/95', 'shadow-lg', 'border-b', 'border-slate-800/80');
+            }
+        });
+
+        btnMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            } else {
+                menuIcon.className = 'fa-solid fa-xmark text-2xl';
+            }
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            });
+        });
+
+        portfolioFilters.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+
+            portfolioFilters.querySelectorAll('.filter-btn').forEach(button => {
+                button.className = 'filter-btn px-5 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white font-semibold text-sm transition-all border border-slate-700/80 hover:border-slate-600';
+            });
+
+            btn.className = 'filter-btn px-5 py-2.5 rounded-xl bg-brand-600 text-darkBg font-bold text-sm transition-all shadow-lg shadow-brand-600/25';
+
+            const filter = btn.dataset.filter;
+            projectCards.forEach(card => {
+                if (filter === 'todos' || card.dataset.category === filter) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        function openModal(title, desc) {
+            modalTitle.innerText = title;
+            modalDesc.innerText = desc;
+            projectModal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            projectModal.classList.add('hidden');
+        }
+
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                closeModal();
+            }
+        });
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            formStatusBox.innerHTML = `
+                <span><i class="fa-solid fa-circle-check mr-2"></i> Mensagem enviada com sucesso! A equipe INFOTEC agradece.</span>
+                <button onclick="document.getElementById('formStatusBox').classList.add('hidden')" class="text-white hover:opacity-80"><i class="fa-solid fa-xmark"></i></button>
+            `;
+            formStatusBox.className = 'absolute top-4 left-4 right-4 p-4 rounded-xl text-sm font-semibold flex items-center justify-between z-10 bg-brand-600 text-darkBg';
+            formStatusBox.classList.remove('hidden');
+
+            contactForm.reset();
+
+            setTimeout(() => {
+                formStatusBox.classList.add('hidden');
+            }, 5000);
+        });
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const btnStartGame = document.getElementById('btnStartGame');
+        const btnJumpAction = document.getElementById('btnJumpAction');
+        const gameOverlay = document.getElementById('gameOverlay');
+        const gameOverlayTitle = document.getElementById('gameOverlayTitle');
+        const playIcon = document.getElementById('playIcon');
+        const scoreText = document.getElementById('scoreText');
+        const highScoreText = document.getElementById('highScoreText');
+
+        let isPlaying = false;
+        let score = 0;
+        let highScore = 0;
+        let animationFrameId;
+
+        const player = {
+            x: 50,
+            y: 0,
+            width: 32,
+            height: 32,
+            velocityY: 0,
+            gravity: 0.5,
+            jumpPower: -10,
+            isGrounded: false
+        };
+
+        let obstacle = {
+            x: 0,
+            y: 0,
+            width: 24,
+            height: 24,
+            speed: 4
+        };
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            
+            if (!isPlaying) {
+                player.y = canvas.height - player.height - 20;
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function initGame() {
+            score = 0;
+            scoreText.innerText = score;
+            
+            player.x = 50;
+            player.y = canvas.height - player.height - 20;
+            player.velocityY = 0;
+            player.isGrounded = true;
+
+            obstacle.x = canvas.width + 100;
+            obstacle.y = canvas.height - obstacle.height - 20;
+            obstacle.speed = 5;
+        }
+
+        function triggerJump() {
+            if (player.isGrounded && isPlaying) {
+                player.velocityY = player.jumpPower;
+                player.isGrounded = false;
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' || e.code === 'ArrowUp') {
+                e.preventDefault();
+                triggerJump();
+            }
+        });
+
+        btnJumpAction.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            triggerJump();
+        });
+        btnJumpAction.addEventListener('mousedown', triggerJump);
+
+        canvas.addEventListener('mousedown', triggerJump);
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            triggerJump();
+        });
+
+        function checkCollision() {
+            return (
+                player.x < obstacle.x + obstacle.width &&
+                player.x + player.width > obstacle.x &&
+                player.y < obstacle.y + obstacle.height &&
+                player.y + player.height > obstacle.y
+            );
+        }
+
+        function gameLoop() {
+            if (!isPlaying) return;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const groundY = canvas.height - 20;
+            ctx.beginPath();
+            ctx.moveTo(0, groundY);
+            ctx.lineTo(canvas.width, groundY);
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            player.velocityY += player.gravity;
+            player.y += player.velocityY;
+
+            if (player.y >= groundY - player.height) {
+                player.y = groundY - player.height;
+                player.velocityY = 0;
+                player.isGrounded = true;
+            }
+
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.arc(player.x + 16, player.y + 16, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#0f172a';
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(player.x + 10, player.y + 12, 2.5, 0, Math.PI * 2);
+            ctx.arc(player.x + 22, player.y + 12, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(player.x + 16, player.y + 18, 6, 0, Math.PI);
+            ctx.stroke();
+
+            obstacle.x -= obstacle.speed;
+
+            if (obstacle.x + obstacle.width < 0) {
+                obstacle.x = canvas.width + Math.random() * 150;
+                score += 10;
+                scoreText.innerText = score;
+
+                if (obstacle.speed < 12) {
+                    obstacle.speed += 0.4;
+                }
+            }
+
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.roundRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height, 4);
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#000000';
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(obstacle.x + 4, obstacle.y + 4, 4, 4);
+            ctx.fillRect(obstacle.x + 14, obstacle.y + 4, 4, 4);
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(obstacle.x + 5, obstacle.y + 5, 2, 2);
+            ctx.fillRect(obstacle.x + 15, obstacle.y + 5, 2, 2);
+
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(obstacle.x + 4, obstacle.y + 14);
+            ctx.lineTo(obstacle.x + 20, obstacle.y + 14);
+            ctx.stroke();
+
+            if (checkCollision()) {
+                gameOver();
+                return;
+            }
+
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        function gameOver() {
+            isPlaying = false;
+            cancelAnimationFrame(animationFrameId);
+
+            if (score > highScore) {
+                highScore = score;
+                highScoreText.innerText = highScore;
+            }
+
+            gameOverlayTitle.innerText = "Bateu no Bug! (ಥ_ಥ)";
+            playIcon.className = "fa-solid fa-rotate-left text-xl";
+            btnStartGame.innerText = "Tentar de Novo!";
+            gameOverlay.classList.remove('hidden');
+        }
+
+        btnStartGame.addEventListener('click', () => {
+            gameOverlay.classList.add('hidden');
+            isPlaying = true;
+            resizeCanvas();
+            initGame();
+            gameLoop();
+        });
+    </script>
+</body>
+</html>
